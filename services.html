@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Services | Charles Taylor Moving Co</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Arial', sans-serif; background: #0d1117; background-image: radial-gradient(ellipse at 20% 30%, rgba(255,165,0,0.08) 0%, transparent 50%), radial-gradient(ellipse at 80% 70%, rgba(255,165,0,0.05) 0%, transparent 45%); color: #e6e6e6; overflow-x: hidden; }
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 60px; background: rgba(13,17,23,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,165,0,0.2); position: sticky; top: 0; z-index: 100; }
+    .logo { font-size: 1.2rem; font-weight: bold; color: #ffa500; letter-spacing: 2px; text-transform: uppercase; }
+    nav ul { list-style: none; display: flex; gap: 30px; }
+    nav ul a { color: #e6e6e6; text-decoration: none; font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; transition: color 0.2s; }
+    nav ul a:hover { color: #ffa500; }
+    .page-header { text-align: center; padding: 80px 20px 60px; position: relative; z-index: 1; }
+    .page-header h1 { font-size: 2.5rem; letter-spacing: 4px; text-transform: uppercase; color: #ffa500; margin-bottom: 10px; }
+    .page-header p { color: #777; letter-spacing: 1px; }
+    .divider { display: flex; align-items: center; gap: 20px; padding: 0 60px; margin: 10px 0; position: relative; z-index: 1; }
+    .divider::before, .divider::after { content:''; flex:1; height:1px; background: linear-gradient(to right, transparent, rgba(255,165,0,0.3), transparent); }
+    .divider span { color: #ffa500; }
+    .service-section { padding: 60px 60px; position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; }
+    .service-block { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; align-items: start; margin-bottom: 60px; background: rgba(255,165,0,0.04); backdrop-filter: blur(16px); border: 1px solid rgba(255,165,0,0.15); border-radius: 16px; padding: 40px; transition: all 0.3s; }
+    .service-block:hover { border-color: rgba(255,165,0,0.3); box-shadow: 0 8px 32px rgba(255,165,0,0.1); }
+    .service-icon { font-size: 4rem; text-align: center; padding-top: 10px; }
+    .service-info h2 { font-size: 1.4rem; color: #ffa500; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 15px; }
+    .service-info p { color: #888; line-height: 1.8; margin-bottom: 15px; font-size: 0.95rem; }
+    .service-info ul { list-style: none; padding: 0; }
+    .service-info ul li { color: #777; font-size: 0.9rem; padding: 6px 0; border-bottom: 1px solid rgba(255,165,0,0.08); }
+    .service-info ul li::before { content: '✦ '; color: #ffa500; font-size: 0.7rem; }
+    .price-tag { display: inline-block; background: rgba(255,165,0,0.1); border: 1px solid rgba(255,165,0,0.3); border-radius: 20px; padding: 6px 18px; color: #ffa500; font-size: 0.85rem; letter-spacing: 1px; margin-top: 15px; }
+    .cta-bar { text-align: center; padding: 60px 20px; position: relative; z-index: 1; }
+    .cta-bar h2 { font-size: 1.8rem; letter-spacing: 3px; text-transform: uppercase; color: #ffa500; margin-bottom: 15px; }
+    .cta-bar p { color: #777; margin-bottom: 30px; }
+    .btn { display: inline-block; padding: 15px 40px; background: #ffa500; color: #0d1117; text-decoration: none; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; font-size: 0.85rem; border-radius: 6px; transition: all 0.3s; margin: 0 8px; }
+    .btn:hover { background: #e69500; box-shadow: 0 0 24px rgba(255,165,0,0.4); transform: translateY(-2px); }
+    .btn-outline { background: transparent; border: 2px solid #ffa500; color: #ffa500; }
+    .btn-outline:hover { background: #ffa500; color: #0d1117; }
+    .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    footer { padding: 25px 60px; text-align: center; border-top: 1px solid rgba(255,165,0,0.1); color: #333; font-size: 0.8rem; letter-spacing: 1px; }
+    footer a { color: #ffa500; text-decoration: none; }
+    @media(max-width:600px){ nav{padding:15px 20px;} nav ul{gap:15px;} .service-block{grid-template-columns:1fr;} .service-section{padding:40px 20px;} }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">Charles Taylor Moving</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-header">
+    <h1>Our Services</h1>
+    <p>Full-service moving solutions for every need</p>
+  </div>
+
+  <div class="divider"><span>✦</span></div>
+
+  <section class="service-section">
+
+    <div class="service-block fade-in">
+      <div class="service-icon">🏠</div>
+      <div class="service-info">
+        <h2>Residential Moving</h2>
+        <p>Whether you're moving across the street or across the city, we handle your home move with care and professionalism. From studio apartments to large family homes, we've got the experience to make it smooth.</p>
+        <ul>
+          <li>Studio & apartment moves</li>
+          <li>Single family home moves</li>
+          <li>Condo and townhouse relocations</li>
+          <li>Senior moving assistance</li>
+          <li>Last-minute moves available</li>
+        </ul>
+        <span class="price-tag">Free Estimate — Call (617) 436-0777</span>
+      </div>
+    </div>
+
+    <div class="service-block fade-in">
+      <div class="service-icon">🏢</div>
+      <div class="service-info">
+        <h2>Commercial Moving</h2>
+        <p>We understand that every hour of downtime costs your business money. Our commercial moving team works efficiently and carefully to get your office or business relocated as fast as possible.</p>
+        <ul>
+          <li>Office furniture and equipment</li>
+          <li>Retail store relocations</li>
+          <li>Warehouse and storage moves</li>
+          <li>Weekend and after-hours moves available</li>
+          <li>IT equipment handled with care</li>
+        </ul>
+        <span class="price-tag">Custom Quotes Available</span>
+      </div>
+    </div>
+
+    <div class="service-block fade-in">
+      <div class="service-icon">📦</div>
+      <div class="service-info">
+        <h2>Packing & Unpacking</h2>
+        <p>Don't spend your weekends surrounded by boxes. Our team packs everything safely and efficiently using quality materials. We label everything clearly so unpacking is easy on the other end.</p>
+        <ul>
+          <li>Full home packing service</li>
+          <li>Fragile and specialty item packing</li>
+          <li>Furniture disassembly and reassembly</li>
+          <li>Unpacking and placement at new location</li>
+          <li>Eco-friendly packing materials available</li>
+        </ul>
+        <span class="price-tag">Add-On to Any Move</span>
+      </div>
+    </div>
+
+    <div class="service-block fade-in">
+      <div class="service-icon">🗄️</div>
+      <div class="service-info">
+        <h2>Storage Solutions</h2>
+        <p>Need somewhere to put your stuff between moves? We offer secure, clean storage options for short and long-term needs. Your belongings stay safe until you're ready for them.</p>
+        <ul>
+          <li>Short-term storage (days to weeks)</li>
+          <li>Long-term storage options</li>
+          <li>Climate-controlled units available</li>
+          <li>Easy access when you need your items</li>
+          <li>Secure and monitored facility</li>
+        </ul>
+        <span class="price-tag">Monthly Rates Available</span>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="divider"><span>✦</span></div>
+
+  <div class="cta-bar fade-in">
+    <h2>Ready to Get Moving?</h2>
+    <p>Call us for a free, no-obligation quote. We'll get you a price fast.</p>
+    <a href="tel:6174360777" class="btn">Call (617) 436-0777</a>
+    <a href="contact.html" class="btn btn-outline">Get a Quote Online</a>
+  </div>
+
+  <footer>© 2026 Charles Taylor Moving Co · Dorchester, Boston MA · <a href="tel:6174360777">(617) 436-0777</a></footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

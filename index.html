@@ -6,133 +6,131 @@
   <title>Charles Taylor Moving Co | Boston, MA</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: 'Arial', sans-serif;
-      background: #0d1117;
-      background-image:
-        radial-gradient(ellipse at 20% 30%, rgba(255, 165, 0, 0.08) 0%, transparent 50%),
-        radial-gradient(ellipse at 80% 70%, rgba(255, 165, 0, 0.05) 0%, transparent 45%);
-      color: #e6e6e6;
-      overflow-x: hidden;
-    }
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px 60px;
-      background: rgba(13, 17, 23, 0.9);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 165, 0, 0.2);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-    .logo { font-size: 1.3rem; font-weight: bold; color: #ffa500; letter-spacing: 2px; text-transform: uppercase; }
+    body { font-family: 'Arial', sans-serif; background: #0d1117; background-image: radial-gradient(ellipse at 20% 30%, rgba(255,165,0,0.08) 0%, transparent 50%), radial-gradient(ellipse at 80% 70%, rgba(255,165,0,0.05) 0%, transparent 45%); color: #e6e6e6; overflow-x: hidden; }
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 60px; background: rgba(13,17,23,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,165,0,0.2); position: sticky; top: 0; z-index: 100; }
+    .logo { font-size: 1.2rem; font-weight: bold; color: #ffa500; letter-spacing: 2px; text-transform: uppercase; }
     nav ul { list-style: none; display: flex; gap: 30px; }
     nav ul a { color: #e6e6e6; text-decoration: none; font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; transition: color 0.2s; }
     nav ul a:hover { color: #ffa500; }
-    .hero {
-      text-align: center;
-      padding: 100px 20px;
-      position: relative;
-      z-index: 1;
-    }
-    .hero-icon { font-size: 4rem; margin-bottom: 20px; animation: bounce 2s ease-in-out infinite; }
-    @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-    .hero h1 { font-size: 3rem; letter-spacing: 3px; text-transform: uppercase; color: #ffa500; margin-bottom: 15px; }
-    .hero p { font-size: 1.1rem; color: #888; letter-spacing: 1px; margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto; }
-    .btn { display: inline-block; padding: 16px 45px; background: #ffa500; color: #0d1117; text-decoration: none; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; font-size: 0.9rem; border-radius: 4px; transition: all 0.3s; margin: 0 10px; }
-    .btn:hover { background: #e69500; box-shadow: 0 0 20px rgba(255, 165, 0, 0.4); transform: translateY(-2px); }
+    .hero { text-align: center; padding: 120px 20px 100px; position: relative; z-index: 1; }
+    .hero-icon { font-size: 5rem; margin-bottom: 20px; animation: bounce 2s ease-in-out infinite; display: block; }
+    @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+    .hero h1 { font-size: 3.2rem; letter-spacing: 4px; text-transform: uppercase; color: #ffa500; margin-bottom: 15px; }
+    .hero .tagline { font-size: 1.1rem; color: #888; letter-spacing: 2px; margin-bottom: 15px; }
+    .hero .sub { font-size: 0.95rem; color: #666; max-width: 550px; margin: 0 auto 40px; line-height: 1.7; }
+    .btn { display: inline-block; padding: 15px 40px; background: #ffa500; color: #0d1117; text-decoration: none; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; font-size: 0.85rem; border-radius: 6px; transition: all 0.3s; margin: 0 8px; }
+    .btn:hover { background: #e69500; box-shadow: 0 0 24px rgba(255,165,0,0.4); transform: translateY(-2px); }
     .btn-outline { background: transparent; border: 2px solid #ffa500; color: #ffa500; }
     .btn-outline:hover { background: #ffa500; color: #0d1117; }
-    .divider { display: flex; align-items: center; gap: 20px; padding: 0 60px; margin: 20px 0; position: relative; z-index: 1; }
-    .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: linear-gradient(to right, transparent, rgba(255, 165, 0, 0.4), transparent); }
-    .divider span { color: #ffa500; font-size: 1.2rem; }
-    .services { padding: 80px 60px; text-align: center; position: relative; z-index: 1; }
-    .services h2 { font-size: 2rem; letter-spacing: 3px; text-transform: uppercase; color: #ffa500; margin-bottom: 10px; }
-    .subtitle { color: #666; margin-bottom: 50px; letter-spacing: 1px; font-size: 0.9rem; }
-    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; max-width: 1000px; margin: 0 auto; }
-    .card {
-      background: rgba(255, 165, 0, 0.05);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 165, 0, 0.2);
-      border-radius: 12px;
-      padding: 35px 25px;
-      transition: all 0.3s;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
-    }
-    .card:hover { border-color: rgba(255,165,0,0.5); transform: translateY(-4px); box-shadow: 0 8px 32px rgba(255,165,0,0.15); }
-    .card-icon { font-size: 2.5rem; margin-bottom: 15px; }
-    .card h3 { color: #ffa500; margin-bottom: 10px; font-size: 1rem; letter-spacing: 1px; text-transform: uppercase; }
-    .card p { color: #777; font-size: 0.85rem; line-height: 1.6; }
-    .why { background: rgba(255,165,0,0.03); padding: 80px 60px; text-align: center; border-top: 1px solid rgba(255,165,0,0.1); border-bottom: 1px solid rgba(255,165,0,0.1); position: relative; z-index: 1; }
-    .why h2 { font-size: 2rem; letter-spacing: 3px; text-transform: uppercase; color: #ffa500; margin-bottom: 10px; }
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 30px; max-width: 900px; margin: 50px auto 0; }
-    .stat { padding: 20px; }
+    .divider { display: flex; align-items: center; gap: 20px; padding: 0 60px; margin: 10px 0; position: relative; z-index: 1; }
+    .divider::before, .divider::after { content:''; flex:1; height:1px; background: linear-gradient(to right, transparent, rgba(255,165,0,0.3), transparent); }
+    .divider span { color: #ffa500; }
+    /* STATS BAR */
+    .stats-bar { display: flex; justify-content: center; gap: 60px; padding: 50px 60px; position: relative; z-index: 1; flex-wrap: wrap; }
+    .stat { text-align: center; }
     .stat .number { font-size: 2.5rem; font-weight: bold; color: #ffa500; }
-    .stat p { color: #777; font-size: 0.85rem; margin-top: 5px; }
+    .stat p { color: #777; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; margin-top: 5px; }
+    /* SERVICES PREVIEW */
+    .services-preview { padding: 80px 60px; text-align: center; position: relative; z-index: 1; }
+    .services-preview h2 { font-size: 1.8rem; letter-spacing: 3px; text-transform: uppercase; color: #ffa500; margin-bottom: 10px; }
+    .sub-title { color: #666; margin-bottom: 50px; letter-spacing: 1px; font-size: 0.9rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; max-width: 1000px; margin: 0 auto 40px; }
+    .card { background: rgba(255,165,0,0.05); backdrop-filter: blur(16px); border: 1px solid rgba(255,165,0,0.2); border-radius: 14px; padding: 35px 25px; transition: all 0.3s; box-shadow: inset 0 1px 0 rgba(255,255,255,0.05); }
+    .card:hover { border-color: rgba(255,165,0,0.5); transform: translateY(-5px); box-shadow: 0 10px 36px rgba(255,165,0,0.15); }
+    .card-icon { font-size: 2.5rem; margin-bottom: 15px; }
+    .card h3 { color: #ffa500; margin-bottom: 10px; font-size: 0.95rem; letter-spacing: 1px; text-transform: uppercase; }
+    .card p { color: #777; font-size: 0.85rem; line-height: 1.6; }
+    /* WHY US */
+    .why { background: rgba(255,165,0,0.02); padding: 80px 60px; text-align: center; border-top: 1px solid rgba(255,165,0,0.1); border-bottom: 1px solid rgba(255,165,0,0.1); position: relative; z-index: 1; }
+    .why h2 { font-size: 1.8rem; letter-spacing: 3px; text-transform: uppercase; color: #ffa500; margin-bottom: 40px; }
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; max-width: 900px; margin: 0 auto; }
+    .why-item { padding: 20px; }
+    .why-item .icon { font-size: 2rem; margin-bottom: 12px; }
+    .why-item h3 { color: #ffa500; font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+    .why-item p { color: #777; font-size: 0.85rem; line-height: 1.6; }
+    /* CONTACT */
     .contact { padding: 80px 60px; text-align: center; position: relative; z-index: 1; }
-    .contact h2 { font-size: 2rem; letter-spacing: 3px; text-transform: uppercase; color: #ffa500; margin-bottom: 10px; }
-    .contact-grid { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-top: 40px; }
-    .contact-card { background: rgba(255,165,0,0.05); backdrop-filter: blur(16px); border: 1px solid rgba(255,165,0,0.2); border-radius: 12px; padding: 30px 40px; transition: all 0.3s; }
+    .contact h2 { font-size: 1.8rem; letter-spacing: 3px; text-transform: uppercase; color: #ffa500; margin-bottom: 10px; }
+    .contact-grid { display: flex; justify-content: center; gap: 25px; flex-wrap: wrap; margin-top: 40px; }
+    .contact-card { background: rgba(255,165,0,0.05); backdrop-filter: blur(16px); border: 1px solid rgba(255,165,0,0.2); border-radius: 14px; padding: 30px 35px; transition: all 0.3s; }
     .contact-card:hover { border-color: rgba(255,165,0,0.5); box-shadow: 0 8px 32px rgba(255,165,0,0.1); }
-    .contact-card h3 { color: #ffa500; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
-    .contact-card p { color: #e6e6e6; font-size: 1.1rem; }
+    .contact-card h3 { color: #ffa500; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+    .contact-card p { color: #e6e6e6; font-size: 1.05rem; }
     .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
     .fade-in.visible { opacity: 1; transform: translateY(0); }
-    footer { padding: 30px 60px; text-align: center; border-top: 1px solid rgba(255,165,0,0.1); color: #333; font-size: 0.8rem; letter-spacing: 1px; }
-    @media (max-width: 600px) { nav { padding: 15px 20px; } .hero h1 { font-size: 2rem; } .services, .why, .contact { padding: 60px 20px; } }
+    footer { padding: 25px 60px; text-align: center; border-top: 1px solid rgba(255,165,0,0.1); color: #333; font-size: 0.8rem; letter-spacing: 1px; }
+    footer a { color: #ffa500; text-decoration: none; }
+    @media(max-width:600px){ nav{padding:15px 20px;} nav ul{gap:15px;} .hero h1{font-size:2rem;} .services-preview,.why,.contact{padding:60px 20px;} .stats-bar{gap:30px;padding:40px 20px;} }
   </style>
 </head>
 <body>
   <nav>
     <div class="logo">Charles Taylor Moving</div>
     <ul>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#why">Why Us</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="contact.html">Contact</a></li>
     </ul>
   </nav>
+
   <section class="hero">
-    <div class="hero-icon">🚛</div>
+    <span class="hero-icon">🚛</span>
     <h1>Charles Taylor Moving Co</h1>
-    <p>Reliable, professional moving services in Boston and surrounding areas. Local family-owned. We treat your belongings like our own.</p>
-    <a href="tel:6174360777" class="btn">Call Now · (617) 436-0777</a>
-    <a href="#services" class="btn btn-outline">Our Services</a>
+    <p class="tagline">Boston's Trusted Local Movers</p>
+    <p class="sub">Family-owned and operated in Dorchester. We treat your belongings like our own. Licensed, insured, and ready to move you.</p>
+    <a href="tel:6174360777" class="btn">Call for a Free Quote</a>
+    <a href="services.html" class="btn btn-outline">See Our Services</a>
   </section>
+
+  <div class="stats-bar fade-in">
+    <div class="stat"><div class="number">10+</div><p>Years in Business</p></div>
+    <div class="stat"><div class="number">500+</div><p>Moves Completed</p></div>
+    <div class="stat"><div class="number">100%</div><p>Licensed & Insured</p></div>
+    <div class="stat"><div class="number">5★</div><p>Customer Satisfaction</p></div>
+  </div>
+
   <div class="divider"><span>✦</span></div>
-  <section class="services fade-in" id="services">
-    <h2>Services</h2>
-    <p class="subtitle">Local and long distance. Residential and commercial.</p>
-    <div class="services-grid">
-      <div class="card"><div class="card-icon">🏠</div><h3>Residential Moving</h3><p>Apartments, condos, houses — we handle every size move with care.</p></div>
-      <div class="card"><div class="card-icon">🏢</div><h3>Commercial Moving</h3><p>Office relocations done efficiently so your business stays on schedule.</p></div>
-      <div class="card"><div class="card-icon">📦</div><h3>Packing Services</h3><p>Full packing and unpacking — we bring the boxes, you relax.</p></div>
-      <div class="card"><div class="card-icon">🗄️</div><h3>Storage Solutions</h3><p>Short and long-term storage options available for your convenience.</p></div>
+
+  <section class="services-preview fade-in">
+    <h2>What We Do</h2>
+    <p class="sub-title">Full-service moving, packing, and storage across Greater Boston.</p>
+    <div class="grid">
+      <div class="card"><div class="card-icon">🏠</div><h3>Residential</h3><p>Apartments, condos, houses — every size move handled with care.</p></div>
+      <div class="card"><div class="card-icon">🏢</div><h3>Commercial</h3><p>Office relocations done fast so your business stays on schedule.</p></div>
+      <div class="card"><div class="card-icon">📦</div><h3>Packing</h3><p>We bring the boxes and pack everything safely. You just relax.</p></div>
+      <div class="card"><div class="card-icon">🗄️</div><h3>Storage</h3><p>Short and long-term storage options available when you need them.</p></div>
     </div>
+    <a href="services.html" class="btn">View All Services →</a>
   </section>
+
   <div class="divider"><span>✦</span></div>
-  <section class="why fade-in" id="why">
+
+  <section class="why fade-in">
     <h2>Why Choose Us</h2>
-    <p class="subtitle">Boston's trusted local movers</p>
-    <div class="stats-grid">
-      <div class="stat"><div class="number">10+</div><p>Years serving Boston</p></div>
-      <div class="stat"><div class="number">500+</div><p>Happy customers</p></div>
-      <div class="stat"><div class="number">100%</div><p>Licensed & insured</p></div>
-      <div class="stat"><div class="number">5★</div><p>Customer satisfaction</p></div>
+    <div class="why-grid">
+      <div class="why-item"><div class="icon">🏠</div><h3>Local & Family Owned</h3><p>We live in this community. We care about your move personally.</p></div>
+      <div class="why-item"><div class="icon">🛡️</div><h3>Fully Insured</h3><p>Your belongings are protected from start to finish. No worries.</p></div>
+      <div class="why-item"><div class="icon">💰</div><h3>Honest Pricing</h3><p>No hidden fees. Free estimates. You know the cost upfront.</p></div>
+      <div class="why-item"><div class="icon">⚡</div><h3>On Time, Every Time</h3><p>We show up when we say we will. Your time matters to us.</p></div>
     </div>
   </section>
+
   <div class="divider"><span>✦</span></div>
-  <section class="contact fade-in" id="contact">
-    <h2>Get a Free Quote</h2>
-    <p class="subtitle">Call us today — no obligation estimate</p>
+
+  <section class="contact fade-in">
+    <h2>Ready to Move?</h2>
+    <p class="sub-title">Call us today for a free, no-obligation quote.</p>
     <div class="contact-grid">
       <div class="contact-card"><h3>Phone</h3><p>(617) 436-0777</p></div>
       <div class="contact-card"><h3>Location</h3><p>Dorchester, Boston MA</p></div>
       <div class="contact-card"><h3>Service Area</h3><p>Greater Boston</p></div>
     </div>
+    <br><br>
+    <a href="contact.html" class="btn">Get a Free Quote →</a>
   </section>
-  <footer>© 2026 Charles Taylor Moving Co · Boston, MA</footer>
+
+  <footer>© 2026 Charles Taylor Moving Co · Dorchester, Boston MA · <a href="tel:6174360777">(617) 436-0777</a></footer>
+
   <script>
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
